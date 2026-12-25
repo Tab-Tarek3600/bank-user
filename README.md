@@ -1,30 +1,30 @@
-# 🏧 Bank User — Simulateur de distributeur (ATM) en C#
-
-Application **console** en C# qui simule le fonctionnement d'un distributeur automatique de billets : l'utilisateur « insère » sa carte, saisit son code PIN, puis peut déposer de l'argent, en retirer ou consulter son solde.
-
-> ⚠️ Projet d'apprentissage. Toutes les données (cartes, codes PIN, soldes, noms) sont **fictives** et écrites directement dans le code.
-
+# 🏧 Bank User — ATM Simulator in C#
+ 
+A C# **console** application that simulates an automated teller machine (ATM): the user "inserts" their card, enters their PIN, and can then deposit money, withdraw it or check their balance.
+ 
+> ⚠️ Learning project. All data (cards, PINs, balances, names) is **fictitious** and hard-coded.
+ 
 ---
-
-## ✨ Fonctionnalités
-
-| N° | Option | Description |
-|----|--------|-------------|
-| 1 | **Deposit** | Ajoute un montant au solde |
-| 2 | **Withdraw** | Retire un montant, avec refus si le solde est insuffisant |
-| 3 | **Show Balance** | Affiche le solde actuel |
-| 4 | **Exit** | Quitte l'application |
-
-Autres comportements :
-
-- Authentification en deux étapes : **numéro de carte**, puis **code PIN**.
-- Message d'erreur et nouvelle saisie si la carte n'est pas reconnue ou si le PIN est incorrect.
-- Cinq titulaires de cartes fictifs enregistrés au démarrage.
-
+ 
+## ✨ Features
+ 
+| No. | Option | Description |
+|-----|--------|-------------|
+| 1 | **Deposit** | Adds an amount to the balance |
+| 2 | **Withdraw** | Withdraws an amount, and refuses if the balance is insufficient |
+| 3 | **Show Balance** | Displays the current balance |
+| 4 | **Exit** | Quits the application |
+ 
+Other behavior:
+ 
+- Two-step authentication: **card number**, then **PIN**.
+- An error message and a new prompt if the card is not recognized or the PIN is incorrect.
+- Five fictitious cardholders are registered at startup.
+ 
 ---
-
-## 🖥️ Aperçu
-
+ 
+## 🖥️ Preview
+ 
 ```text
 welcome to a simpel ATM
 Please inser your debit card
@@ -40,81 +40,82 @@ Please choose from one of the following options...
 3
 current balance: 150,31
 ```
-
+ 
 ---
-
-## 🧰 Prérequis
-
-- [.NET SDK](https://dotnet.microsoft.com/download) compatible avec le projet (le projet cible actuellement **.NET Core 3.1**, voir le fichier `bank user.csproj`)
-- Ou **Visual Studio** avec la charge de travail « Développement .NET Desktop »
-- [Git](https://git-scm.com/) pour cloner le dépôt
-
+ 
+## 🧰 Prerequisites
+ 
+- A [.NET SDK](https://dotnet.microsoft.com/download) compatible with the project (it currently targets **.NET Core 3.1**, see the `bank user.csproj` file)
+- Or **Visual Studio** with the ".NET desktop development" workload
+- [Git](https://git-scm.com/) to clone the repository
+ 
 ---
-
-## 🚀 Installation et exécution
-
-**1. Cloner le dépôt**
-
+ 
+## 🚀 Installation and Running
+ 
+**1. Clone the repository**
+ 
 ```bash
 git clone https://github.com/Tab-Tarek3600/bank-user.git
 cd bank-user
 ```
-
-**2. Lancer le programme**
-
+ 
+**2. Run the program**
+ 
 ```bash
 dotnet run
 ```
-
-Ou, dans Visual Studio : ouvrir `bank user.sln`, puis appuyer sur **F5**.
-
+ 
+Or, in Visual Studio: open `bank user.sln`, then press **F5**.
+ 
 ---
-
-## 🔑 Compte de test
-
-| Champ | Valeur |
-|-------|--------|
-| Numéro de carte | `1547825484761254` |
-| Code PIN | `1234` |
-| Titulaire | John Griffith |
-
-D'autres cartes fictives sont définies dans `Program.cs`.
-
+ 
+## 🔑 Test Account
+ 
+| Field | Value |
+|-------|-------|
+| Card number | `1547825484761254` |
+| PIN | `1234` |
+| Cardholder | John Griffith |
+ 
+Other fictitious cards are defined in `Program.cs`.
+ 
 ---
-
-## 🗂️ Structure du projet
-
+ 
+## 🗂️ Project Structure
+ 
 ```text
 bank-user/
-├── Program.cs          # Classe cardholder + programme principal
-├── bank user.csproj    # Configuration du projet .NET
-├── bank user.sln       # Solution Visual Studio
+├── Program.cs          # cardholder class + main program
+├── bank user.csproj    # .NET project configuration
+├── bank user.sln       # Visual Studio solution
 └── .gitignore
 ```
-
+ 
 ---
-
-## 🧠 Concepts C# utilisés
-
-1. **Classe et encapsulation** : la classe `cardholder` avec des attributs privés, des accesseurs (`get...`) et des modificateurs (`set...`)
-2. **Collections** : `List<cardholder>`
-3. **LINQ** : `FirstOrDefault` pour retrouver une carte
-4. **Fonctions locales** : `deposit`, `withdraw`, `balance`, `printOptions`
-5. **Boucles et gestion d'erreurs** : `while`, `do...while`, `try...catch`
-
+ 
+## 🧠 C# Concepts Used
+ 
+1. **Class and encapsulation**: the `cardholder` class with private attributes, getters (`get...`) and setters (`set...`)
+2. **Collections**: `List<cardholder>`
+3. **LINQ**: `FirstOrDefault` to find a card
+4. **Local functions**: `deposit`, `withdraw`, `balance`, `printOptions`
+5. **Loops and error handling**: `while`, `do...while`, `try...catch`
+ 
 ---
-
-## ⚠️ Limites connues et pistes d'amélioration
-
-- [ ] **Persistance** : les soldes ne sont pas sauvegardés, ils reviennent à leur valeur initiale à chaque lancement (fichier JSON ou base de données possible).
-- [ ] **Validation des montants** : un montant négatif ou un texte non numérique n'est pas contrôlé (utiliser `double.TryParse` et refuser les montants ≤ 0).
-- [ ] **Sécurité du PIN** : le nombre de tentatives est illimité et le PIN est saisi en clair (ajouter un blocage de la carte après 3 essais, masquer la saisie).
-- [ ] **Données en dur** : charger les titulaires depuis un fichier plutôt que dans le code.
-- [ ] **Structure du code** : séparer la classe `cardholder` de la logique de l'ATM dans des fichiers distincts.
-- [ ] **Menu** : une saisie invalide répète la dernière option choisie, au lieu d'afficher un message d'erreur.
-
+ 
+## ⚠️ Known Limitations and Possible Improvements
+ 
+- [ ] **Persistence**: balances are not saved, so they return to their initial values at each launch (a JSON file or a database could be used).
+- [ ] **Amount validation**: negative amounts and non-numeric text are not checked (use `double.TryParse` and reject amounts ≤ 0).
+- [ ] **PIN security**: the number of attempts is unlimited and the PIN is visible while typed (block the card after 3 attempts and mask the input).
+- [ ] **Hard-coded data**: load cardholders from a file instead of the code.
+- [ ] **Code structure**: move the `cardholder` class and the ATM logic into separate files.
+- [ ] **Menu**: an invalid entry repeats the last chosen option instead of showing an error message.
+ 
 ---
-
-## 👤 Auteur
-
+ 
+## 👤 Author
+ 
 **Tab-Tarek3600** — [GitHub](https://github.com/Tab-Tarek3600)
+ 
